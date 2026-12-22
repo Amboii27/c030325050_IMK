@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Pengembang (Mobile) — Portal Akademi Keperawatan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f6d7e719144ca12f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-brand': '#0F294A',
+        'teal-accent': '#0D9488',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#0F294A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBF1FF',
+        'light-on-primary-container': '#0F294A',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#005049',
+        'light-tertiary': '#30476A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F294A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B0C8F1',
+        'dark-primary': '#B0C8F1',
+        'dark-on-primary': '#0F294A',
+        'dark-primary-container': '#183152',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#005049',
+        'dark-on-secondary-container': '#B3FFF3',
+        'dark-tertiary': '#95ACD4',
+        'dark-on-tertiary': '#001B3B',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#EBF1FF',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#183152',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#EBF1FF',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F294A',
+        'dark-inverse-primary': '#0F294A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-sm': '40px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-background font-body antialiased overflow-x-hidden">
+  <div class="min-h-screen flex flex-col w-full overflow-x-hidden">
+
+    <!-- MOBILE NAVBAR (Identical Shell) -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#" class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              <path d="M12 7.5V15.5M8 11.5H16" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-light-primary leading-tight">Akademi Keperawatan</span>
+            <span class="font-body text-label-sm text-light-outline">Portal Resmi Institusi</span>
+          </div>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded border border-light-outline-variant bg-light-surface text-light-primary hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <nav id="mobile-menu-drawer" hidden aria-label="Navigasi Mobile" class="bg-light-surface border-t border-light-outline-variant px-page-margin-mobile py-gutter-md flex flex-col gap-gutter-xs">
+        <a href="#" class="px-gutter-md py-3 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">Beranda</a>
+        <a href="#" class="px-gutter-md py-3 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">Program Studi</a>
+        <a href="#" class="px-gutter-md py-3 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">Pelatihan &amp; Sertifikasi</a>
+        <a href="#" class="px-gutter-md py-3 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">Fasilitas</a>
+        <a href="#" class="px-gutter-md py-3 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">Berita</a>
+        <a href="#" class="px-gutter-md py-3 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">Pengumuman</a>
+        <a href="#" aria-current="page" class="px-gutter-md py-3 rounded bg-light-primary-container text-light-primary font-label text-label-lg">Tentang Pengembang</a>
+        <a href="#" class="mt-gutter-xs px-gutter-md py-3 rounded border border-light-outline-variant text-light-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          <span>Portal Admin</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="flex-1 px-page-margin-mobile py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs text-center">
+        <span class="font-label text-label-md text-light-secondary uppercase tracking-wider">Identitas Pengembang</span>
+        <h1 class="font-headline text-headline-lg-mobile text-light-primary">Tentang Pengembang</h1>
+      </div>
+
+      <article class="bg-light-surface rounded-md border border-light-outline-variant shadow-sm overflow-hidden flex flex-col">
+        <div class="bg-light-surface-container p-gutter-lg flex flex-col items-center justify-center border-b border-light-outline-variant">
+          <div class="w-40 h-48 rounded-md border-2 border-dashed border-light-outline bg-light-surface flex flex-col items-center justify-center gap-gutter-xs p-gutter-md text-center">
+            <span class="material-symbols-outlined text-display-lg-mobile text-light-outline" aria-hidden="true">person</span>
+            <span class="font-label text-label-md text-light-on-surface-variant">Placeholder Foto Profil</span>
+            <span class="font-body text-label-sm text-light-outline">Dapat diganti foto asli</span>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="self-start inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+              Proyek UAS Praktik IMK
+            </span>
+            <h2 class="font-headline text-headline-md text-light-primary mt-gutter-xs">Sultan Auliya Rahman</h2>
+            <p class="font-body text-body-lg text-light-secondary font-semibold">Mahasiswa Teknik Informatika</p>
+          </div>
+
+          <dl class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-surface-container-high">
+            <div class="flex flex-col gap-gutter-xs">
+              <dt class="font-label text-label-md text-light-outline uppercase tracking-wider">Peran</dt>
+              <dd class="font-body text-body-md text-light-on-surface">Pengembang Portal Akademi Keperawatan</dd>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <dt class="font-label text-label-md text-light-outline uppercase tracking-wider">Nomor Proyek</dt>
+              <dd class="font-mono text-mono-md text-light-primary tabular-nums">Project 11</dd>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <dt class="font-label text-label-md text-light-outline uppercase tracking-wider">Modul Utama</dt>
+              <dd class="font-body text-body-md text-light-on-surface">Jadwal Pelatihan dan Sertifikasi</dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+    </main>
+
+    <!-- MOBILE FOOTER (Identical Shell) -->
+    <footer class="bg-light-primary text-light-on-primary py-gutter-xl">
+      <div class="px-page-margin-mobile flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-light-surface text-light-primary flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              <path d="M12 7.5V15.5M8 11.5H16" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-primary">Akademi Keperawatan</span>
+            <span class="font-body text-label-sm text-light-secondary-container">Pendidikan &amp; Sertifikasi Klinis</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md font-body text-body-md text-light-inverse-on-surface/85">
+          <a href="#" class="py-1">Beranda</a>
+          <a href="#" class="py-1">Program Studi</a>
+          <a href="#" class="py-1">Pelatihan &amp; Sertifikasi</a>
+          <a href="#" class="py-1">Fasilitas</a>
+          <a href="#" class="py-1">Berita</a>
+          <a href="#" class="py-1">Pengumuman</a>
+          <a href="#" class="py-1">Tentang Pengembang</a>
+          <a href="#" class="py-1">Dashboard Admin</a>
+        </div>
+        <div class="pt-gutter-md border-t border-light-on-primary/15 flex flex-col gap-gutter-xs font-body text-label-md text-light-inverse-on-surface/75">
+          <span>© 2026 Akademi Keperawatan</span>
+          <span>Proyek 11 • Sultan Auliya Rahman (UAS Praktik IMK)</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-menu-drawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          const isHidden = drawer.hidden;
+          drawer.hidden = !isHidden;
+          btn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
