@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Portal Akademi Keperawatan</title>
+  <meta name="description" content="Portal resmi [Nama Resmi Akademi Keperawatan] dengan modul utama Jadwal Pelatihan dan Sertifikasi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&family=Montserrat:wght@600;700&family=Spline+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+  <div class="page-wrapper">
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="index.html" class="brand" aria-label="Beranda Akademi Keperawatan">
+          <span class="brand__logo" aria-hidden="true">
+            <span class="material-symbols-outlined">local_hospital</span>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">[Nama Resmi Akper]</span>
+            <span class="brand__sub">Portal Pelatihan &amp; Sertifikasi</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <a href="index.html" class="main-nav__link is-active" aria-current="page">Beranda</a>
+          <a href="program-studi.html" class="main-nav__link">Program Studi</a>
+          <a href="pelatihan.html" class="main-nav__link">Pelatihan &amp; Sertifikasi</a>
+          <a href="fasilitas.html" class="main-nav__link">Fasilitas</a>
+          <a href="berita.html" class="main-nav__link">Berita</a>
+          <a href="pengumuman.html" class="main-nav__link">Pengumuman</a>
+          <a href="tentang-pengembang.html" class="main-nav__link">Tentang Pengembang</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="admin/dashboard.html" class="btn btn--primary btn--sm header-actions__admin">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;">admin_panel_settings</span>
+            Dashboard Admin
+          </a>
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Buka menu navigasi">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi mobile">
+        <div class="mobile-nav__list">
+          <a href="index.html" class="mobile-nav__link is-active"><span class="material-symbols-outlined" aria-hidden="true">home</span>Beranda</a>
+          <a href="program-studi.html" class="mobile-nav__link"><span class="material-symbols-outlined" aria-hidden="true">school</span>Program Studi</a>
+          <a href="pelatihan.html" class="mobile-nav__link"><span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span>Pelatihan &amp; Sertifikasi</a>
+          <a href="fasilitas.html" class="mobile-nav__link"><span class="material-symbols-outlined" aria-hidden="true">domain</span>Fasilitas</a>
+          <a href="berita.html" class="mobile-nav__link"><span class="material-symbols-outlined" aria-hidden="true">newspaper</span>Berita</a>
+          <a href="pengumuman.html" class="mobile-nav__link"><span class="material-symbols-outlined" aria-hidden="true">campaign</span>Pengumuman</a>
+          <a href="tentang-pengembang.html" class="mobile-nav__link"><span class="material-symbols-outlined" aria-hidden="true">person</span>Tentang Pengembang</a>
+        </div>
+        <a href="admin/dashboard.html" class="btn btn--primary mobile-nav__cta">
+          <span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;">admin_panel_settings</span>
+          Dashboard Admin
+        </a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+
+      <!-- HERO SECTION -->
+      <section class="hero" aria-label="Sorotan utama portal">
+        <div class="container hero__grid">
+          <div>
+            <div class="hero__eyebrow">
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px;">verified</span>
+              Proyek 11 · Modul Jadwal Pelatihan &amp; Sertifikasi
+            </div>
+            <h1 class="hero__title">Mencetak Tenaga Perawat Profesional, Kompeten, dan Beretika Klinis</h1>
+            <p class="hero__desc">
+              Selamat datang di portal resmi <strong>[Nama Resmi Akademi Keperawatan]</strong>. Temukan informasi jadwal pelatihan klinis, workshop, seminar, dan sertifikasi kompetensi keperawatan secara terstruktur, transparan, dan mudah diakses.
+            </p>
+            <div class="hero__actions">
+              <a href="pelatihan.html" class="btn btn--teal btn--lg">
+                <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+                Lihat Jadwal Pelatihan
+              </a>
+              <a href="program-studi.html" class="btn btn--ghost-light btn--lg">
+                Jelajahi Program Studi
+              </a>
+            </div>
+            <div class="hero__stats" aria-label="Ringkasan data portal">
+              <div>
+                <div class="hero__stat-val" id="hero-training-count">6</div>
+                <div class="hero__stat-lbl">Jadwal Tersedia</div>
+              </div>
+              <div>
+                <div class="hero__stat-val" id="hero-open-count">3</div>
+                <div class="hero__stat-lbl">Pendaftaran Dibuka</div>
+              </div>
+              <div>
+                <div class="hero__stat-val">3</div>
+                <div class="hero__stat-lbl">Fasilitas Utama</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__media">
+            <img src="assets/images/hero-lab.jpg" alt="Mahasiswa keperawatan melakukan praktik simulasi klinis di laboratorium">
+          </div>
+        </div>
+      </section>
+
+      <!-- PELATIHAN & SERTIFIKASI TERDEKAT (MODUL UTAMA) -->
+      <section class="section" aria-labelledby="heading-pelatihan">
+        <div class="container">
+          <div class="section__header section__header--row">
+            <div>
+              <span class="section__eyebrow">
+                <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px;">workspace_premium</span>
+                Modul Utama
+              </span>
+              <h2 class="section__title" id="heading-pelatihan">Jadwal Pelatihan &amp; Sertifikasi Terdekat</h2>
+              <p class="section__subtitle">Program peningkatan kompetensi klinis, workshop, dan sertifikasi pilihan bagi mahasiswa maupun tenaga keperawatan.</p>
+            </div>
+            <a href="pelatihan.html" class="btn btn--outline">
+              Semua Jadwal
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-3" id="home-trainings-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- SAMBUTAN PIMPINAN (BAGIAN DARI BERANDA) -->
+      <section class="section section--alt" aria-labelledby="heading-sambutan">
+        <div class="container welcome-grid">
+          <div class="welcome-photo">
+            <img src="assets/images/director-portrait.jpg" alt="Foto placeholder pimpinan [Nama Resmi Akademi Keperawatan]" loading="lazy">
+          </div>
+          <div>
+            <span class="section__eyebrow">
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px;">record_voice_over</span>
+              Sambutan Pimpinan
+            </span>
+            <h2 class="section__title mt-2" id="heading-sambutan">Komitmen Mutu Pendidikan &amp; Kompetensi Keperawatan</h2>
+            <p class="welcome-quote">
+              “Puji syukur kami panjatkan atas terselenggaranya portal informasi digital <strong>[Nama Resmi Akademi Keperawatan]</strong>. Portal ini hadir untuk mempermudah akses informasi akademik, kegiatan kampus, serta layanan terpusat jadwal pelatihan dan sertifikasi bagi seluruh civitas akademika dan tenaga kesehatan.”
+            </p>
+            <p class="welcome-quote">
+              “Kami berkomitmen mendukung pengembangan kompetensi berkelanjutan melalui pembelajaran teori yang kuat, simulasi klinis yang terarah, dan pelayanan informasi yang akurat serta transparan.”
+            </p>
+            <div class="welcome-sig">
+              <div class="welcome-sig__name">[Nama Direktur Akademi Placeholder]</div>
+              <div class="text-muted" style="font-size:13.5px;">Direktur — [Nama Resmi Akademi Keperawatan]</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISI & MISI (BAGIAN DARI BERANDA) -->
+      <section class="section" aria-labelledby="heading-vm">
+        <div class="container">
+          <div class="section__header">
+            <span class="section__eyebrow">
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px;">flag</span>
+              Arah Institusi
+            </span>
+            <h2 class="section__title" id="heading-vm">Visi &amp; Misi Akademi</h2>
+            <p class="section__subtitle">Teks berikut merupakan placeholder yang dapat diperbarui sesuai dokumen resmi institusi.</p>
+          </div>
+          <div class="grid grid-2">
+            <div class="vm-card vm-card--primary">
+              <span class="badge badge--category" style="margin-bottom:14px;">Visi</span>
+              <h3 style="font-size:20px;margin-bottom:12px;">Menjadi Institusi Pendidikan Keperawatan yang Unggul dan Terpercaya</h3>
+              <p style="color:rgba(255,255,255,0.86);line-height:1.7;">
+                “[Rumusan visi resmi Akademi Keperawatan akan ditempatkan di sini — berfokus pada penyelenggaraan pendidikan vokasi keperawatan, etika klinis, dan pengembangan kompetensi berkelanjutan.]”
+              </p>
+            </div>
+            <div class="vm-card">
+              <span class="badge badge--neutral" style="margin-bottom:8px;">Misi</span>
+              <h3 style="font-size:20px;">Pilar Penyelenggaraan Akademik</h3>
+              <ul class="vm-list">
+                <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span><span>Menyelenggarakan pendidikan keperawatan yang terstruktur sesuai standar kurikulum nasional.</span></li>
+                <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span><span>Menyediakan pelatihan klinis dan sertifikasi kompetensi yang relevan dengan kebutuhan pelayanan kesehatan.</span></li>
+                <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span><span>Mendorong kegiatan pengabdian masyarakat dan kolaborasi praktik klinik berkelanjutan.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRAM STUDI & FASILITAS RINGKAS -->
+      <section class="section section--alt" aria-labelledby="heading-prodi">
+        <div class="container">
+          <div class="section__header section__header--row">
+            <div>
+              <span class="section__eyebrow">
+                <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px;">school</span>
+                Akademik
+              </span>
+              <h2 class="section__title" id="heading-prodi">Program Studi</h2>
+            </div>
+            <a href="program-studi.html" class="btn btn--outline">Detail Program Studi</a>
+          </div>
+          <div class="grid grid-2">
+            <article class="info-card">
+              <div class="info-card__icon"><span class="material-symbols-outlined" aria-hidden="true">medical_services</span></div>
+              <h3 class="card__title">Diploma III (D3) Keperawatan</h3>
+              <p class="card__desc mt-2">Pendidikan vokasi keperawatan selama 6 semester dengan penekanan pada teori dasar, praktikum laboratorium simulasi, dan praktik klinik terarah.</p>
+              <a href="program-studi.html" class="btn btn--outline btn--sm mt-4">Pelajari Program</a>
+            </article>
+            <article class="info-card">
+              <div class="info-card__icon"><span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span></div>
+              <h3 class="card__title">Program Sertifikasi Kompetensi Klinis</h3>
+              <p class="card__desc mt-2">Pelatihan keterampilan khusus seperti BTCLS, perawatan luka modern, keperawatan kritis, dan keselamatan pasien secara terjadwal.</p>
+              <a href="pelatihan.html" class="btn btn--teal btn--sm mt-4">Lihat Jadwal Pelatihan</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FASILITAS -->
+      <section class="section" aria-labelledby="heading-fasilitas">
+        <div class="container">
+          <div class="section__header section__header--row">
+            <div>
+              <span class="section__eyebrow">
+                <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px;">domain</span>
+                Sarana &amp; Prasarana
+              </span>
+              <h2 class="section__title" id="heading-fasilitas">Fasilitas Pendidikan &amp; Praktik</h2>
+            </div>
+            <a href="fasilitas.html" class="btn btn--outline">Semua Fasilitas</a>
+          </div>
+          <div class="grid grid-3">
+            <article class="card card--hover">
+              <div class="card__media">
+                <img src="assets/images/facility-lab.jpg" alt="Laboratorium Keperawatan Terpadu" loading="lazy">
+              </div>
+              <div class="card__body">
+                <h3 class="card__title">Laboratorium Keperawatan</h3>
+                <p class="card__desc">Ruang simulasi klinis untuk praktik tindakan keperawatan dasar, kegawatdaruratan, dan perawatan luka.</p>
+              </div>
+            </article>
+            <article class="card card--hover">
+              <div class="card__media">
+                <img src="assets/images/facility-library.jpg" alt="Perpustakaan dan E-Journal" loading="lazy">
+              </div>
+              <div class="card__body">
+                <h3 class="card__title">Perpustakaan &amp; E-Journal</h3>
+                <p class="card__desc">Koleksi literatur ilmu keperawatan cetak dan digital guna mendukung proses belajar dan tugas akhir.</p>
+              </div>
+            </article>
+            <article class="card card--hover">
+              <div class="card__media">
+                <img src="assets/images/facility-classroom.jpg" alt="Ruang Kelas dan CBT Center" loading="lazy">
+              </div>
+              <div class="card__body">
+                <h3 class="card__title">Ruang Kelas &amp; CBT Center</h3>
+                <p class="card__desc">Ruang belajar nyaman dan fasilitas ujian berbasis komputer untuk simulasi evaluasi kompetensi.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BERITA TERBARU -->
+      <section class="section section--alt" aria-labelledby="heading-berita">
+        <div class="container">
+          <div class="section__header section__header--row">
+            <div>
+              <span class="section__eyebrow">
+                <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px;">newspaper</span>
+                Kabar Kampus
+              </span>
+              <h2 class="section__title" id="heading-berita">Berita Terbaru</h2>
+            </div>
+            <a href="berita.html" class="btn btn--outline">Semua Berita</a>
+          </div>
+          <div class="grid grid-3" id="home-news-grid"></div>
+        </div>
+      </section>
+
+      <!-- PENGUMUMAN TERBARU -->
+      <section class="section" aria-labelledby="heading-pengumuman">
+        <div class="container">
+          <div class="section__header section__header--row">
+            <div>
+              <span class="section__eyebrow">
+                <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px;">campaign</span>
+                Papan Informasi
+              </span>
+              <h2 class="section__title" id="heading-pengumuman">Pengumuman Terbaru</h2>
+            </div>
+            <a href="pengumuman.html" class="btn btn--outline">Semua Pengumuman</a>
+          </div>
+          <div class="announcement-list" id="home-announcements-list"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand" style="margin-bottom:14px;">
+              <span class="brand__logo" style="background:var(--color-teal-accent);" aria-hidden="true">
+                <span class="material-symbols-outlined">local_hospital</span>
+              </span>
+              <span class="brand__text">
+                <span class="brand__name" style="color:#FFFFFF;max-width:none;">[Nama Resmi Akademi Keperawatan]</span>
+                <span class="brand__sub" style="color:rgba(255,255,255,0.72);">Modul Jadwal Pelatihan &amp; Sertifikasi</span>
+              </span>
+            </div>
+            <p style="font-size:14px;line-height:1.65;color:rgba(255,255,255,0.78);max-width:340px;">
+              Portal informasi akademik dan jadwal pelatihan keperawatan. Seluruh identitas resmi institusi menggunakan placeholder untuk keperluan UAS Praktik IMK 2026.
+            </p>
+          </div>
+          <div>
+            <h3 class="footer-title">Navigasi</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="program-studi.html">Program Studi</a></li>
+              <li><a href="pelatihan.html">Pelatihan &amp; Sertifikasi</a></li>
+              <li><a href="fasilitas.html">Fasilitas</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-title">Informasi &amp; Portal</h3>
+            <ul class="footer-links">
+              <li><a href="berita.html">Berita</a></li>
+              <li><a href="pengumuman.html">Pengumuman</a></li>
+              <li><a href="tentang-pengembang.html">Tentang Pengembang</a></li>
+              <li><a href="admin/dashboard.html">Dashboard Admin</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-title">Kontak Kampus</h3>
+            <div class="footer-contact">
+              <div class="footer-contact__item">
+                <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                <span>[Alamat Lengkap Kampus Placeholder]</span>
+              </div>
+              <div class="footer-contact__item">
+                <span class="material-symbols-outlined" aria-hidden="true">call</span>
+                <span>[Nomor Telepon Resmi Placeholder]</span>
+              </div>
+              <div class="footer-contact__item">
+                <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                <span>[email-resmi@placeholder.ac.id]</span>
+              </div>
+              <div class="footer-contact__item">
+                <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+                <span>[Jam Layanan Akademik Placeholder]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; <span id="footer-year">2026</span> [Nama Resmi Akademi Keperawatan]. Hak cipta dilindungi.</span>
+          <span>Proyek UAS Praktik IMK — Sultan Auliya Rahman (C030325050)</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/trainings.js"></script>
+  <script src="js/content.js"></script>
+</body>
+</html>

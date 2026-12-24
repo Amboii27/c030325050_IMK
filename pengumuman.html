@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengumuman — Portal Akademi Keperawatan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&family=Montserrat:wght@600;700&family=Spline+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+  <div class="page-wrapper">
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="index.html" class="brand">
+          <span class="brand__logo" aria-hidden="true"><span class="material-symbols-outlined">local_hospital</span></span>
+          <span class="brand__text">
+            <span class="brand__name">[Nama Resmi Akper]</span>
+            <span class="brand__sub">Portal Pelatihan &amp; Sertifikasi</span>
+          </span>
+        </a>
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <a href="index.html" class="main-nav__link">Beranda</a>
+          <a href="program-studi.html" class="main-nav__link">Program Studi</a>
+          <a href="pelatihan.html" class="main-nav__link">Pelatihan &amp; Sertifikasi</a>
+          <a href="fasilitas.html" class="main-nav__link">Fasilitas</a>
+          <a href="berita.html" class="main-nav__link">Berita</a>
+          <a href="pengumuman.html" class="main-nav__link is-active" aria-current="page">Pengumuman</a>
+          <a href="tentang-pengembang.html" class="main-nav__link">Tentang Pengembang</a>
+        </nav>
+        <div class="header-actions">
+          <a href="admin/dashboard.html" class="btn btn--primary btn--sm header-actions__admin">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;">admin_panel_settings</span>
+            Dashboard Admin
+          </a>
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Buka menu navigasi">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi mobile">
+        <div class="mobile-nav__list">
+          <a href="index.html" class="mobile-nav__link"><span class="material-symbols-outlined" aria-hidden="true">home</span>Beranda</a>
+          <a href="program-studi.html" class="mobile-nav__link"><span class="material-symbols-outlined" aria-hidden="true">school</span>Program Studi</a>
+          <a href="pelatihan.html" class="mobile-nav__link"><span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span>Pelatihan &amp; Sertifikasi</a>
+          <a href="fasilitas.html" class="mobile-nav__link"><span class="material-symbols-outlined" aria-hidden="true">domain</span>Fasilitas</a>
+          <a href="berita.html" class="mobile-nav__link"><span class="material-symbols-outlined" aria-hidden="true">newspaper</span>Berita</a>
+          <a href="pengumuman.html" class="mobile-nav__link is-active"><span class="material-symbols-outlined" aria-hidden="true">campaign</span>Pengumuman</a>
+          <a href="tentang-pengembang.html" class="mobile-nav__link"><span class="material-symbols-outlined" aria-hidden="true">person</span>Tentang Pengembang</a>
+        </div>
+        <a href="admin/dashboard.html" class="btn btn--primary mobile-nav__cta">Dashboard Admin</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="page-banner">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span class="breadcrumb__current">Pengumuman</span>
+          </nav>
+          <h1 class="page-banner__title">Pengumuman Resmi</h1>
+          <p class="page-banner__subtitle">Pemberitahuan penting terkait jadwal pelatihan, praktikum laboratorium, serta layanan akademik kampus.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <form class="filter-bar" role="search" onsubmit="return false;" style="grid-template-columns: 2fr 1fr;">
+            <div class="form-group">
+              <label for="ann-search" class="form-label">Cari Pengumuman</label>
+              <div class="input-icon-wrap">
+                <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                <input type="search" id="ann-search" class="form-input" placeholder="Cari judul atau isi pengumuman...">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ann-priority" class="form-label">Prioritas</label>
+              <select id="ann-priority" class="form-select">
+                <option value="">Semua Prioritas</option>
+                <option value="penting">Penting</option>
+                <option value="normal">Informasi Umum</option>
+              </select>
+            </div>
+          </form>
+
+          <div class="announcement-list mt-6" id="announcements-list"></div>
+
+          <div class="empty-state hidden mt-6" id="ann-empty">
+            <div class="empty-state__icon"><span class="material-symbols-outlined" aria-hidden="true">campaign</span></div>
+            <h2 class="empty-state__title">Pengumuman Tidak Ditemukan</h2>
+            <p class="empty-state__desc">Tidak ada pengumuman yang sesuai dengan pencarian Anda.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL DETAIL PENGUMUMAN -->
+    <div class="modal-backdrop" id="ann-detail-modal" role="dialog" aria-modal="true" aria-labelledby="ann-modal-title">
+      <div class="modal modal--sm" style="max-width:560px;">
+        <div class="modal__header">
+          <div>
+            <div id="ann-modal-meta" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"></div>
+            <h2 class="modal__title mt-2" id="ann-modal-title">Judul Pengumuman</h2>
+          </div>
+          <button type="button" class="btn btn--outline btn--icon" data-close-modal="ann-detail-modal" aria-label="Tutup dialog">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="modal__body">
+          <p class="text-secondary" id="ann-modal-content" style="line-height:1.75;"></p>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--primary" data-close-modal="ann-detail-modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand" style="margin-bottom:14px;">
+              <span class="brand__logo" style="background:var(--color-teal-accent);" aria-hidden="true"><span class="material-symbols-outlined">local_hospital</span></span>
+              <span class="brand__text">
+                <span class="brand__name" style="color:#FFFFFF;max-width:none;">[Nama Resmi Akademi Keperawatan]</span>
+                <span class="brand__sub" style="color:rgba(255,255,255,0.72);">Modul Jadwal Pelatihan &amp; Sertifikasi</span>
+              </span>
+            </div>
+            <p style="font-size:14px;color:rgba(255,255,255,0.78);">Portal informasi akademik dan jadwal pelatihan keperawatan. Seluruh identitas resmi institusi menggunakan placeholder.</p>
+          </div>
+          <div>
+            <h3 class="footer-title">Navigasi</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="program-studi.html">Program Studi</a></li>
+              <li><a href="pelatihan.html">Pelatihan &amp; Sertifikasi</a></li>
+              <li><a href="fasilitas.html">Fasilitas</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-title">Informasi &amp; Portal</h3>
+            <ul class="footer-links">
+              <li><a href="berita.html">Berita</a></li>
+              <li><a href="pengumuman.html">Pengumuman</a></li>
+              <li><a href="tentang-pengembang.html">Tentang Pengembang</a></li>
+              <li><a href="admin/dashboard.html">Dashboard Admin</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-title">Kontak Kampus</h3>
+            <div class="footer-contact">
+              <div class="footer-contact__item"><span class="material-symbols-outlined" aria-hidden="true">location_on</span><span>[Alamat Lengkap Kampus Placeholder]</span></div>
+              <div class="footer-contact__item"><span class="material-symbols-outlined" aria-hidden="true">call</span><span>[Nomor Telepon Resmi Placeholder]</span></div>
+              <div class="footer-contact__item"><span class="material-symbols-outlined" aria-hidden="true">mail</span><span>[email-resmi@placeholder.ac.id]</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; <span id="footer-year">2026</span> [Nama Resmi Akademi Keperawatan].</span>
+          <span>Proyek UAS Praktik IMK — Sultan Auliya Rahman (C030325050)</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/content.js"></script>
+</body>
+</html>

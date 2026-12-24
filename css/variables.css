@@ -1,0 +1,89 @@
+/* =========================================================
+   DESIGN TOKENS — Portal Akademi Keperawatan (Stitch DS)
+   Sumber: design/design-system/DESIGN.md
+   ========================================================= */
+
+:root {
+  /* Brand Colors */
+  --color-navy: #0F294A;
+  --color-navy-dark: #0A1D36;
+  --color-navy-soft: #EBF1FF;
+  --color-tertiary: #30476A;
+
+  --color-teal: #006A61;
+  --color-teal-accent: #0D9488;
+  --color-teal-soft: #CCFBF1;
+  --color-teal-dark: #005049;
+
+  /* Neutrals & Surfaces */
+  --color-bg: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-low: #F8FAFC;
+  --color-surface-mid: #F1F5F9;
+  --color-surface-high: #E2E8F0;
+  --color-surface-highest: #CBD5E1;
+
+  --color-text: #0B1C30;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748B;
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+
+  /* Semantic Status Colors */
+  --color-success: #15803D;
+  --color-success-bg: #DCFCE7;
+  --color-success-text: #166534;
+  --color-success-border: #BBF7D0;
+
+  --color-warning: #B45309;
+  --color-warning-bg: #FEF3C7;
+  --color-warning-text: #92400E;
+  --color-warning-border: #FDE68A;
+
+  --color-error: #BA1A1A;
+  --color-error-bg: #FFDAD6;
+  --color-error-text: #93000A;
+  --color-error-border: #FECACA;
+
+  --color-info-bg: #EBF1FF;
+  --color-info-text: #0F294A;
+  --color-info-border: #C7D9F8;
+
+  /* Typography */
+  --font-heading: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-body: 'Lato', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Spline Sans Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing Scale (8px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 8px rgba(15, 41, 74, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 41, 74, 0.09);
+  --shadow-lg: 0 16px 40px rgba(15, 41, 74, 0.14);
+
+  /* Motion */
+  --transition-fast: 150ms ease-out;
+  --transition-surface: 250ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout */
+  --container-max: 1280px;
+  --header-height: 72px;
+  --sidebar-width: 264px;
+}

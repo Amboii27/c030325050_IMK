@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Portal Akademi Keperawatan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&family=Montserrat:wght@600;700&family=Spline+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div class="admin-shell">
+
+    <div class="admin-sidebar__backdrop" id="sidebar-backdrop"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Menu navigasi admin">
+      <div class="admin-sidebar__brand">
+        <span class="admin-sidebar__brand-icon" aria-hidden="true">
+          <span class="material-symbols-outlined">local_hospital</span>
+        </span>
+        <div>
+          <div style="font-family:var(--font-heading);font-weight:700;font-size:14px;color:#FFFFFF;">Panel Admin</div>
+          <div style="font-size:11.5px;color:rgba(255,255,255,0.7);">[Nama Resmi Akper]</div>
+        </div>
+      </div>
+
+      <nav class="admin-sidebar__nav">
+        <a href="dashboard.html" class="admin-nav-link is-active" aria-current="page">
+          <span class="admin-nav-link__left"><span class="material-symbols-outlined" aria-hidden="true">dashboard</span>Dashboard</span>
+        </a>
+        <a href="pelatihan.html" class="admin-nav-link">
+          <span class="admin-nav-link__left"><span class="material-symbols-outlined" aria-hidden="true">clinical_notes</span>Manajemen Pelatihan</span>
+          <span class="admin-nav-badge" id="sidebar-count-trainings">6</span>
+        </a>
+        <a href="../berita.html" class="admin-nav-link">
+          <span class="admin-nav-link__left"><span class="material-symbols-outlined" aria-hidden="true">newspaper</span>Data Berita</span>
+          <span class="admin-nav-badge" id="sidebar-count-news">4</span>
+        </a>
+        <a href="../pengumuman.html" class="admin-nav-link">
+          <span class="admin-nav-link__left"><span class="material-symbols-outlined" aria-hidden="true">campaign</span>Data Pengumuman</span>
+          <span class="admin-nav-badge" id="sidebar-count-ann">4</span>
+        </a>
+        <a href="../program-studi.html" class="admin-nav-link">
+          <span class="admin-nav-link__left"><span class="material-symbols-outlined" aria-hidden="true">school</span>Program Studi</span>
+        </a>
+        <a href="../fasilitas.html" class="admin-nav-link">
+          <span class="admin-nav-link__left"><span class="material-symbols-outlined" aria-hidden="true">domain</span>Fasilitas</span>
+        </a>
+      </nav>
+
+      <div class="admin-sidebar__footer">
+        <a href="../index.html" class="admin-nav-link">
+          <span class="admin-nav-link__left"><span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>Lihat Website Publik</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar__left">
+          <button type="button" class="menu-toggle" id="sidebar-toggle" aria-expanded="false" aria-controls="admin-sidebar" aria-label="Buka sidebar admin">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <h1 class="admin-topbar__title">Dashboard Manajemen Portal</h1>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <a href="pelatihan.html" class="btn btn--teal btn--sm">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;">add_circle</span>
+            Tambah Pelatihan
+          </a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="alert mb-6">
+          <span class="material-symbols-outlined" aria-hidden="true">info</span>
+          <span>Ini adalah antarmuka prototipe frontend. Perubahan data pelatihan pada halaman <strong>Manajemen Pelatihan</strong> tersimpan di <code>localStorage</code> browser dan langsung tampil di katalog publik.</span>
+        </div>
+
+        <!-- STATISTIK -->
+        <section class="grid grid-4 mb-6" aria-label="Statistik ringkas portal">
+          <div class="stat-card">
+            <div>
+              <div class="stat-card__lbl">Total Pelatihan</div>
+              <div class="stat-card__val" id="stat-total-trainings">0</div>
+              <div class="stat-card__sub">Semua status jadwal</div>
+            </div>
+            <div class="stat-card__icon" style="background:var(--color-navy-soft);color:var(--color-navy);">
+              <span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-card__lbl">Pendaftaran Dibuka</div>
+              <div class="stat-card__val" id="stat-open-trainings">0</div>
+              <div class="stat-card__sub">Aktif di katalog publik</div>
+            </div>
+            <div class="stat-card__icon" style="background:var(--color-success-bg);color:var(--color-success-text);">
+              <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-card__lbl">Total Berita</div>
+              <div class="stat-card__val" id="stat-total-news">0</div>
+              <div class="stat-card__sub">Artikel terpublikasi</div>
+            </div>
+            <div class="stat-card__icon" style="background:var(--color-teal-soft);color:var(--color-teal-dark);">
+              <span class="material-symbols-outlined" aria-hidden="true">newspaper</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-card__lbl">Pengumuman Aktif</div>
+              <div class="stat-card__val" id="stat-total-ann">0</div>
+              <div class="stat-card__sub">Papan informasi kampus</div>
+            </div>
+            <div class="stat-card__icon" style="background:var(--color-warning-bg);color:var(--color-warning-text);">
+              <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- TABEL RINGKAS PELATIHAN TERBARU -->
+        <section class="admin-panel" aria-labelledby="recent-heading">
+          <div class="admin-panel__header">
+            <div>
+              <h2 id="recent-heading" style="font-size:19px;">Daftar Pelatihan &amp; Sertifikasi Terbaru</h2>
+              <p class="text-muted" style="font-size:13.5px;margin-top:2px;">Ringkasan 5 jadwal terbaru yang tersimpan pada sistem.</p>
+            </div>
+            <a href="pelatihan.html" class="btn btn--primary btn--sm">
+              Kelola Semua Pelatihan
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-size:17px;">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Nama Pelatihan</th>
+                  <th>Tanggal Mulai</th>
+                  <th>Kuota</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-recent-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+  </div>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
