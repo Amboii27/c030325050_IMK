@@ -40,7 +40,7 @@
                         <div class="text-xs text-white/75">Pendaftaran Dibuka</div>
                     </div>
                     <div>
-                        <div class="font-mono text-2xl font-bold text-white tabular-nums">{{ count($facilities) }}</div>
+                        <div class="font-mono text-2xl font-bold text-white tabular-nums">3</div>
                         <div class="text-xs text-white/75">Fasilitas Utama</div>
                     </div>
                 </div>
@@ -203,17 +203,33 @@
                 </a>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                @foreach ($facilities as $facility)
-                    <article class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition">
-                        <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
-                            <img src="{{ asset($facility['image']) }}" alt="{{ $facility['name'] }}" class="w-full h-full object-cover" loading="lazy">
-                        </div>
-                        <div class="p-5">
-                            <h3 class="font-heading text-lg font-bold text-navy">{{ $facility['name'] }}</h3>
-                            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{{ $facility['summary'] }}</p>
-                        </div>
-                    </article>
-                @endforeach
+                <article class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition">
+                    <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
+                        <img src="{{ asset('images/facility-lab.jpg') }}" alt="Laboratorium Keperawatan Terpadu" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-heading text-lg font-bold text-navy">Laboratorium Keperawatan Terpadu</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Ruang praktikum untuk simulasi tindakan keperawatan dasar, medikal bedah, kegawatdaruratan, dan perawatan luka.</p>
+                    </div>
+                </article>
+                <article class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition">
+                    <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
+                        <img src="{{ asset('images/facility-library.jpg') }}" alt="Perpustakaan dan E-Journal" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-heading text-lg font-bold text-navy">Perpustakaan &amp; Akses E-Journal</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Ruang baca tenang dengan koleksi referensi ilmu keperawatan cetak dan akses literatur digital.</p>
+                    </div>
+                </article>
+                <article class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition">
+                    <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
+                        <img src="{{ asset('images/facility-classroom.jpg') }}" alt="Ruang Kelas dan CBT Center" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-heading text-lg font-bold text-navy">Ruang Kelas &amp; CBT Center</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Ruang pembelajaran kondusif serta ruang ujian berbasis komputer untuk simulasi evaluasi kompetensi.</p>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
@@ -237,13 +253,13 @@
                 @foreach ($latestNews as $news)
                     <article class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm flex flex-col hover:border-teal-accent hover:shadow-md transition">
                         <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
-                            <img src="{{ asset($news['image']) }}" alt="{{ $news['title'] }}" class="w-full h-full object-cover" loading="lazy">
-                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-100/95 text-slate-700 text-xs font-bold">{{ $news['category'] }}</span>
+                            <img src="{{ $news->image_url }}" alt="{{ $news->title }}" class="w-full h-full object-cover" loading="lazy">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-100/95 text-slate-700 text-xs font-bold">{{ $news->category }}</span>
                         </div>
                         <div class="p-5 flex-1 flex flex-col gap-2">
-                            <div class="font-mono text-xs text-slate-500">{{ $news['date'] }}</div>
-                            <h3 class="font-heading text-base font-bold text-navy leading-snug">{{ $news['title'] }}</h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">{{ $news['summary'] }}</p>
+                            <div class="font-mono text-xs text-slate-500">{{ optional($news->published_at)->translatedFormat('d F Y') ?? '-' }}</div>
+                            <h3 class="font-heading text-base font-bold text-navy leading-snug">{{ $news->title }}</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">{{ $news->summary }}</p>
                         </div>
                         <div class="px-5 py-3.5 border-t border-slate-100 bg-surface-low flex items-center justify-between">
                             <span class="text-xs text-slate-500">Berita Akademik</span>
@@ -275,7 +291,7 @@
                     <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4 hover:border-teal-accent transition">
                         <div>
                             <div class="flex flex-wrap items-center gap-2 mb-2">
-                                @if ($ann['priority'] === 'penting')
+                                @if ($ann->priority === 'penting')
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold">
                                         <span class="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true"></span>
                                         Penting
@@ -283,10 +299,10 @@
                                 @else
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-bold">Informasi</span>
                                 @endif
-                                <span class="font-mono text-xs text-slate-500">{{ $ann['date'] }}</span>
+                                <span class="font-mono text-xs text-slate-500">{{ optional($ann->published_at)->translatedFormat('d F Y') ?? '-' }}</span>
                             </div>
-                            <h3 class="font-heading text-base font-bold text-navy">{{ $ann['title'] }}</h3>
-                            <p class="mt-1 text-sm text-slate-600">{{ $ann['summary'] }}</p>
+                            <h3 class="font-heading text-base font-bold text-navy">{{ $ann->title }}</h3>
+                            <p class="mt-1 text-sm text-slate-600">{{ $ann->excerpt }}</p>
                         </div>
                         <a href="{{ route('announcements.index') }}" class="inline-flex items-center justify-center px-4 py-2 rounded-lg border border-slate-300 text-navy text-xs font-bold hover:bg-slate-50 transition shrink-0">
                             Lihat Detail

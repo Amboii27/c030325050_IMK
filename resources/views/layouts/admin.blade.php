@@ -41,57 +41,42 @@
             </div>
 
             <nav class="p-3 flex-1 overflow-y-auto space-y-1">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.dashboard') ? 'bg-teal text-white' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                    <span class="flex items-center gap-2.5">
-                        <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
-                        Dashboard
-                    </span>
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.dashboard') ? 'bg-teal text-white' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                    <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+                    Dashboard
                 </a>
 
-                <a href="{{ route('admin.trainings.index') }}" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.trainings.*') ? 'bg-teal text-white' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                    <span class="flex items-center gap-2.5">
-                        <span class="material-symbols-outlined" aria-hidden="true">clinical_notes</span>
-                        Manajemen Pelatihan
-                    </span>
-                    @isset($trainingCount)
-                        <span class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-white/15 text-white">{{ $trainingCount }}</span>
-                    @endisset
+                <a href="{{ route('admin.trainings.index') }}" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.trainings.*') ? 'bg-teal text-white' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                    <span class="material-symbols-outlined" aria-hidden="true">clinical_notes</span>
+                    Data Pelatihan
                 </a>
 
-                <a href="{{ route('news.index') }}" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-white/80 hover:bg-white/10 hover:text-white transition">
-                    <span class="flex items-center gap-2.5">
-                        <span class="material-symbols-outlined" aria-hidden="true">newspaper</span>
-                        Data Berita
-                    </span>
+                <a href="{{ route('admin.news.index') }}" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.news.*') ? 'bg-teal text-white' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                    <span class="material-symbols-outlined" aria-hidden="true">newspaper</span>
+                    Data Berita
                 </a>
 
-                <a href="{{ route('announcements.index') }}" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-white/80 hover:bg-white/10 hover:text-white transition">
-                    <span class="flex items-center gap-2.5">
-                        <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
-                        Data Pengumuman
-                    </span>
+                <a href="{{ route('admin.announcements.index') }}" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold transition {{ request()->routeIs('admin.announcements.*') ? 'bg-teal text-white' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                    <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
+                    Data Pengumuman
                 </a>
 
-                <a href="{{ route('programs.index') }}" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-white/80 hover:bg-white/10 hover:text-white transition">
-                    <span class="flex items-center gap-2.5">
-                        <span class="material-symbols-outlined" aria-hidden="true">school</span>
-                        Program Studi
-                    </span>
-                </a>
-
-                <a href="{{ route('facilities.index') }}" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-white/80 hover:bg-white/10 hover:text-white transition">
-                    <span class="flex items-center gap-2.5">
-                        <span class="material-symbols-outlined" aria-hidden="true">domain</span>
-                        Fasilitas
-                    </span>
-                </a>
+                <div class="pt-3 mt-3 border-t border-white/15">
+                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-white/80 hover:bg-white/10 hover:text-white transition">
+                        <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+                        Lihat Website Publik
+                    </a>
+                </div>
             </nav>
 
             <div class="p-4 border-t border-white/15">
-                <a href="{{ route('home') }}" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-white/85 hover:bg-white/10 hover:text-white transition">
-                    <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
-                    Lihat Website Publik
-                </a>
+                <form action="{{ route('admin.logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-rose-200 hover:bg-rose-500/20 hover:text-white transition">
+                        <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+                        Keluar (Logout)
+                    </button>
+                </form>
             </div>
         </aside>
 
@@ -117,32 +102,10 @@
             </header>
 
             <main class="p-4 sm:p-6 lg:p-8 flex-1">
+                <x-flash-message />
                 @yield('content')
             </main>
         </div>
-    </div>
-
-    {{-- Toast Notification --}}
-    <div
-        x-data="{ toasts: [] }"
-        @portal-toast.window="const id = Date.now(); toasts.push({ id, ...$event.detail }); setTimeout(() => { toasts = toasts.filter(t => t.id !== id) }, 3200);"
-        class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-[min(380px,calc(100vw-32px))]"
-        aria-live="polite"
-    >
-        <template x-for="toast in toasts" :key="toast.id">
-            <div
-                x-transition
-                :class="{
-                    'bg-emerald-800': toast.type === 'success',
-                    'bg-red-800': toast.type === 'error',
-                    'bg-navy': toast.type !== 'success' && toast.type !== 'error'
-                }"
-                class="flex items-center gap-3 px-4 py-3 rounded-lg text-white text-sm font-semibold shadow-lg"
-            >
-                <span class="material-symbols-outlined" aria-hidden="true" x-text="toast.type === 'success' ? 'check_circle' : (toast.type === 'error' ? 'error' : 'info')"></span>
-                <span x-text="toast.message"></span>
-            </div>
-        </template>
     </div>
 
     @stack('scripts')
