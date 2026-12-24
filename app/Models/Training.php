@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 class Training extends Model
@@ -49,6 +50,11 @@ class Training extends Model
             'quota' => 'integer',
             'is_featured' => 'boolean',
         ];
+    }
+
+    public function schedules(): HasMany
+    {
+        return $this->hasMany(TrainingSchedule::class);
     }
 
     /**
