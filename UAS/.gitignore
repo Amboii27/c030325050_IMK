@@ -1,0 +1,49 @@
+# Environment & Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+mcp_config.json
+
+# Laravel / PHP Dependencies & Storage Cache
+/vendor
+/bootstrap/cache/*.php
+/storage/*.key
+/storage/app/public/*
+!/storage/app/public/.gitignore
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/logs/*
+.phpunit.result.cache
+composer.phar
+
+# Node / Frontend Build
+/node_modules
+/public/build
+/public/hot
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python Virtual Environments
+.venv/
+venv/
+__pycache__/
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# db
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=portal_akademi_keperawatan
+DB_USERNAME=root
+DB_PASSWORD=

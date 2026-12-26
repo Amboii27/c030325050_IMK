@@ -1,0 +1,67 @@
+@extends('layouts.app')
+
+@section('title', 'Pelatihan dan Sertifikasi — Portal Akademi Keperawatan')
+
+@section('content')
+    <section class="bg-gradient-to-br from-navy to-tertiary text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex items-center gap-1.5 text-xs text-white/80 mb-3">
+                <a href="{{ route('home') }}" class="hover:underline">Beranda</a>
+                <span>/</span>
+                <span class="font-bold text-white">Pelatihan &amp; Sertifikasi</span>
+            </nav>
+            <h1 class="font-heading text-2xl sm:text-4xl font-bold text-white">Katalog Pelatihan dan Sertifikasi</h1>
+            <p class="mt-2 text-sm sm:text-base text-white/85 max-w-2xl">Daftar program pelatihan, jadwal pelaksanaan, instruktur, serta kuota langsung dari database MySQL.</p>
+        </div>
+    </section>
+
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <form method="GET" action="{{ route('trainings.index') }}" class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                <div class="md:col-span-5">
+                    <label for="q" class="block text-xs font-bold text-navy mb-1.5">Cari Pelatihan</label>
+                    <input id="q" type="search" name="q" value="{{ request('q') }}" placeholder="Cari judul, instruktur, atau deskripsi..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-teal-accent">
+                </div>
+                <div class="md:col-span-3">
+                    <label for="category" class="block text-xs font-bold text-navy mb-1.5">Kategori</label>
+                    <select id="category" name="category" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                        <option value="">Semua Kategori</option>
+                        @foreach ($categories as $cat)
+                            <option value="{{ $cat }}" @selected(request('category') === $cat)>{{ $cat }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="md:col-span-2">
+                    <label for="status" class="block text-xs font-bold text-navy mb-1.5">Status</label>
+                    <select id="status" name="status" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                        <option value="">Semua Status</option>
+                        @foreach ($statuses as $key => $label)
+                            <option value="{{ $key }}" @selected(request('status') === $key)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="md:col-span-2 flex gap-2">
+                    <button type="submit" class="flex-1 px-4 py-2.5 rounded-lg bg-navy text-white text-sm font-bold hover:bg-tertiary transition">Cari</button>
+                    <a href="{{ route('trainings.index') }}" class="px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-navy text-sm font-bold hover:bg-slate-50">Reset</a>
+                </div>
+            </form>
+
+            <div class="mt-6 mb-4 text-sm font-semibold text-slate-600">
+                Menampilkan {{ $trainings->count() }} dari {{ $trainings->total() }} program pelatihan
+            </div>
+
+            @if ($trainings->count())
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    @foreach ($trainings as $training)
+                        <x-training-card :training="$training" />
+                    @endforeach
+                </div>
+                <div class="mt-8">{{ $trainings->links() }}</div>
+            @else
+                <div class="text-center py-12 bg-surface-low rounded-xl border border-dashed border-slate-300 text-slate-600">
+                    Tidak ada data pelatihan yang sesuai dengan pencarian.
+                </div>
+            @endif
+        </div>
+    </section>
+@endsection
