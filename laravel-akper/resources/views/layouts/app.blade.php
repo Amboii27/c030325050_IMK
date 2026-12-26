@@ -8,33 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&family=Montserrat:wght@600;700&family=Spline+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          navy: '#0F294A',
-          'navy-dark': '#0A1D36',
-          'navy-soft': '#EBF1FF',
-          tertiary: '#30476A',
-          teal: '#006A61',
-          'teal-accent': '#0D9488',
-          'teal-soft': '#CCFBF1',
-          'teal-dark': '#005049',
-          'surface-low': '#F8FAFC',
-          'surface-mid': '#F1F5F9',
-        },
-        fontFamily: {
-          heading: ['Montserrat', 'system-ui', 'sans-serif'],
-          body: ['Lato', 'system-ui', 'sans-serif'],
-          mono: ['"Spline Sans Mono"', 'ui-monospace', 'monospace'],
-        }
-      }
-    }
-  }
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+@vite(['resources/css/app.css', 'resources/js/app.js'])
 <style>
   body { font-family: 'Lato', system-ui, sans-serif; color: #0B1C30; background: #FFFFFF; }
   h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', system-ui, sans-serif; }
