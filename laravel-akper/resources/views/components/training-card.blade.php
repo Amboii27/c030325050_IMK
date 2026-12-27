@@ -9,7 +9,7 @@
 <article class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col transition hover:border-teal-accent hover:shadow-md hover:-translate-y-0.5">
     <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden flex items-center justify-center">
         @if ($training->image_url)
-            <img src="{{ $training->image_url }}" alt="{{ $training->title }}" class="w-full h-full object-cover" loading="lazy">
+            <img src="{{ $training->image_url }}" alt="{{ $training->title }}" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"><div class="hidden flex-col items-center justify-center text-slate-400"><span class="material-symbols-outlined text-[40px]" aria-hidden="true">medical_services</span><span class="text-xs mt-1">Poster belum tersedia</span></div>
         @else
             <div class="flex flex-col items-center justify-center text-slate-400">
                 <span class="material-symbols-outlined text-[40px]" aria-hidden="true">medical_services</span>

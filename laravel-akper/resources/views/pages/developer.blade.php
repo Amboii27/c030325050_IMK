@@ -19,7 +19,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <article class="max-w-4xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-md overflow-hidden grid grid-cols-1 md:grid-cols-12">
                 <div class="md:col-span-4 bg-gradient-to-br from-navy to-tertiary text-white p-8 flex flex-col items-center justify-center text-center gap-4">
-                    <div class="w-36 h-36 rounded-full bg-white/15 border-4 border-teal-soft/70 shadow-lg overflow-hidden flex items-center justify-center text-teal-soft shrink-0">
+                    <div class="w-36 h-36 min-w-[9rem] min-h-[9rem] aspect-square rounded-full bg-white/15 border-4 border-teal-soft/70 shadow-lg overflow-hidden flex items-center justify-center text-teal-soft shrink-0">
                         @if (file_exists(public_path('images/sultan-auliya-rahman.jpg')))
                             <img
                                 src="{{ asset('images/sultan-auliya-rahman.jpg') }}"
