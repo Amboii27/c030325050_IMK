@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>@yield('title', 'Dashboard Admin — Portal Akademi Keperawatan')</title>
+    <title>@yield('title', 'Dashboard Admin — Portal Akademi Keperawatan Andalas')</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,7 +80,7 @@
                     </div>
 
                     <div class="text-xs text-white/70 truncate">
-                        [Nama Resmi Akper]
+                        Akademi Keperawatan Andalas
                     </div>
                 </div>
             </div>

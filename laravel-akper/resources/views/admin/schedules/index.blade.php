@@ -26,7 +26,7 @@
                         <tr class="hover:bg-surface-low">
                             <td class="px-4 py-3">
                                 <div class="font-bold text-navy">{{ $s->training?->title ?? '-' }}</div>
-                                <div class="text-xs text-slate-500">{{ $s->batch_name }} · {{ $s->location }}</div>
+                                <div class="text-xs text-slate-500">{{ $s->wave_label }} · {{ $s->location }}</div>
                             </td>
                             <td class="px-4 py-3 text-slate-700">{{ $s->instructor?->name ?? '-' }}</td>
                             <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">
@@ -34,7 +34,7 @@
                                 <div>{{ $s->schedule_time ?: '-' }}</div>
                             </td>
                             <td class="px-4 py-3 font-mono text-xs">{{ $s->registrations_count }} / {{ $s->quota }}</td>
-                            <td class="px-4 py-3"><x-status-badge :status="$s->status" /></td>
+                            <td class="px-4 py-3"><x-status-badge :status="$s->effective_status" /></td>
                             <td class="px-4 py-3">
                                 <div class="flex items-center gap-1.5">
                                     <a href="{{ route('admin.schedules.edit', $s) }}" class="px-2.5 py-1.5 rounded-lg bg-navy text-white text-xs font-bold">Edit</a>

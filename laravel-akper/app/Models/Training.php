@@ -104,8 +104,16 @@ class Training extends Model
         return $start . ' – ' . $this->end_date->translatedFormat('d F Y');
     }
 
-    public function getImageUrlAttribute(): string
+    public function getImageUrlAttribute(): ?string
     {
-        return $this->image ? asset($this->image) : asset('images/training-btcls.jpg');
+        if (! $this->image) {
+            return null;
+        }
+
+        if (str_starts_with($this->image, 'http://') || str_starts_with($this->image, 'https://')) {
+            return $this->image;
+        }
+
+        return asset($this->image);
     }
 }

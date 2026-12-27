@@ -1,7 +1,27 @@
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div
+    class="grid grid-cols-1 md:grid-cols-2 gap-4"
+    x-data="{
+        previewUrl: @js($training->image_url ?? ''),
+        fileName: '',
+        handleFile(event) {
+            const file = event.target.files[0];
+            if (!file) { this.fileName = ''; return; }
+            if (file.size > 2 * 1024 * 1024) {
+                alert('Ukuran gambar maksimal 2 MB.');
+                event.target.value = '';
+                this.fileName = '';
+                return;
+            }
+            this.fileName = file.name;
+            const reader = new FileReader();
+            reader.onload = (e) => { this.previewUrl = e.target.result; };
+            reader.readAsDataURL(file);
+        }
+    }"
+>
     <div class="md:col-span-2">
         <label for="title" class="block text-xs font-bold text-navy mb-1.5">Judul Pelatihan <span class="text-red-600">*</span></label>
-        <input id="title" type="text" name="title" value="{{ old('title', $training->title) }}" required class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm">
+        <input id="title" type="text" name="title" value="{{ old('title', $training->title) }}" required class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-teal-accent">
     </div>
     <div>
         <label for="category" class="block text-xs font-bold text-navy mb-1.5">Kategori <span class="text-red-600">*</span></label>
@@ -51,14 +71,55 @@
         <label for="description" class="block text-xs font-bold text-navy mb-1.5">Deskripsi <span class="text-red-600">*</span></label>
         <textarea id="description" name="description" rows="4" required class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm">{{ old('description', $training->description) }}</textarea>
     </div>
-    <div>
-        <label for="image" class="block text-xs font-bold text-navy mb-1.5">Poster (Opsional, maks 2 MB)</label>
-        <input id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp" class="w-full text-sm text-slate-600">
+
+    {{-- Upload & Live Preview Gambar --}}
+    <div class="md:col-span-2 p-4 rounded-xl border border-slate-200 bg-surface-low space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="image" class="block text-xs font-bold text-navy">Gambar Poster Pelatihan (JPG, PNG, WEBP — maks. 2 MB)</label>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-navy-soft text-navy">
+                Penyimpanan: {{ $storageMode ?? 'Lokal (storage/app/public)' }}
+            </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 items-start">
+            <div class="w-full sm:w-52 aspect-[16/10] rounded-lg border border-slate-300 bg-white overflow-hidden flex items-center justify-center shrink-0">
+                <template x-if="previewUrl">
+                    <img :src="previewUrl" alt="Preview poster pelatihan" class="w-full h-full object-cover">
+                </template>
+                <template x-if="!previewUrl">
+                    <div class="flex flex-col items-center justify-center text-slate-400 p-3 text-center">
+                        <span class="material-symbols-outlined text-[32px]" aria-hidden="true">image</span>
+                        <span class="text-[11px] mt-1">Belum ada gambar</span>
+                    </div>
+                </template>
+            </div>
+
+            <div class="flex-1 space-y-2 w-full">
+                <input
+                    id="image"
+                    type="file"
+                    name="image"
+                    accept="image/jpeg,image/png,image/webp"
+                    @change="handleFile($event)"
+                    class="block w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-navy file:text-white hover:file:bg-tertiary cursor-pointer"
+                >
+                <p x-show="fileName" x-cloak class="text-xs font-semibold text-teal">File dipilih: <span x-text="fileName"></span></p>
+                <p class="text-xs text-slate-500">Pilih gambar baru untuk mengganti poster lama. Gambar lama akan dibersihkan otomatis saat data diperbarui.</p>
+
+                @if ($training->exists && $training->image)
+                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-rose-700 cursor-pointer pt-1">
+                        <input type="checkbox" name="remove_image" value="1" class="rounded border-rose-300">
+                        Hapus gambar saat ini
+                    </label>
+                @endif
+            </div>
+        </div>
     </div>
-    <div class="flex items-center pt-5">
-        <label class="inline-flex items-center gap-2 text-sm font-semibold text-navy">
+
+    <div class="md:col-span-2 flex items-center pt-1">
+        <label class="inline-flex items-center gap-2 text-sm font-semibold text-navy cursor-pointer">
             <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $training->is_featured)) class="rounded border-slate-300">
-            Tampilkan di Beranda
+            Tampilkan sebagai pelatihan unggulan di Beranda
         </label>
     </div>
 </div>

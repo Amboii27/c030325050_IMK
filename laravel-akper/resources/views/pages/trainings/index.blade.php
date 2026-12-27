@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Pelatihan dan Sertifikasi — Portal Akademi Keperawatan')
+@section('title', 'Pelatihan dan Sertifikasi — Portal Akademi Keperawatan Andalas')
 
 @section('content')
     <section class="bg-gradient-to-br from-navy to-tertiary text-white py-10">

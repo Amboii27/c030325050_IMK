@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Dashboard Admin — Portal Akademi Keperawatan')
+@section('title', 'Dashboard Admin — Portal Akademi Keperawatan Andalas')
 @section('page_title', 'Dashboard Manajemen Portal')
 
 @section('topbar_actions')

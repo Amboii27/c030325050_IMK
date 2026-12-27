@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $training->title . ' — Portal Akademi Keperawatan')
+@section('title', $training->title . ' — Portal Akademi Keperawatan Andalas')
 
 @section('content')
     <section class="bg-gradient-to-br from-navy to-tertiary text-white py-10">
@@ -24,7 +24,14 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-8 space-y-6">
                 <div class="rounded-xl overflow-hidden border border-slate-200 aspect-[16/9] bg-slate-100">
-                    <img src="{{ $training->image_url }}" alt="{{ $training->title }}" class="w-full h-full object-cover">
+                    @if ($training->image_url)
+                        <img src="{{ $training->image_url }}" alt="{{ $training->title }}" class="w-full h-full object-cover">
+                    @else
+                        <div class="w-full h-full flex flex-col items-center justify-center text-slate-400">
+                            <span class="material-symbols-outlined text-[48px]" aria-hidden="true">medical_services</span>
+                            <span class="text-sm mt-1">Poster pelatihan belum tersedia</span>
+                        </div>
+                    @endif
                 </div>
 
                 <div class="bg-white border border-slate-200 rounded-xl p-6">
@@ -38,8 +45,8 @@
                     @forelse ($training->schedules as $schedule)
                         <div class="p-4 rounded-xl border border-slate-200 bg-surface-low mb-4 last:mb-0">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                <h3 class="font-heading font-bold text-navy">{{ $schedule->batch_name }}</h3>
-                                <x-status-badge :status="$schedule->status" />
+                                <h3 class="font-heading font-bold text-navy">{{ $schedule->wave_label }}</h3>
+                                <x-status-badge :status="$schedule->effective_status" />
                             </div>
                             <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-600">
                                 <div><strong class="text-navy">Tanggal:</strong> {{ $schedule->start_date->format('d M Y') }} @if($schedule->end_date) – {{ $schedule->end_date->format('d M Y') }} @endif</div>

@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Training;
+use App\Services\TrainingImageStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
@@ -38,6 +38,7 @@ class TrainingController extends Controller
             'training' => new Training(),
             'categories' => Training::CATEGORIES,
             'statuses' => Training::STATUSES,
+            'storageMode' => TrainingImageStorage::usesSupabase() ? 'Supabase Storage' : 'Lokal (storage/app/public)',
         ]);
     }
 
@@ -48,8 +49,11 @@ class TrainingController extends Controller
         $data['is_featured'] = $request->boolean('is_featured');
 
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('trainings', 'public');
-            $data['image'] = 'storage/' . $path;
+            try {
+                $data['image'] = TrainingImageStorage::upload($request->file('image'));
+            } catch (\Throwable $e) {
+                return back()->withInput()->with('error', 'Upload gambar gagal: ' . $e->getMessage());
+            }
         }
 
         Training::create($data);
@@ -72,6 +76,7 @@ class TrainingController extends Controller
             'training' => $training,
             'categories' => Training::CATEGORIES,
             'statuses' => Training::STATUSES,
+            'storageMode' => TrainingImageStorage::usesSupabase() ? 'Supabase Storage' : 'Lokal (storage/app/public)',
         ]);
     }
 
@@ -84,11 +89,16 @@ class TrainingController extends Controller
         $data['is_featured'] = $request->boolean('is_featured');
 
         if ($request->hasFile('image')) {
-            if ($training->image && str_starts_with($training->image, 'storage/')) {
-                Storage::disk('public')->delete(Str::after($training->image, 'storage/'));
+            $oldImage = $training->image;
+            try {
+                $data['image'] = TrainingImageStorage::upload($request->file('image'));
+                TrainingImageStorage::delete($oldImage);
+            } catch (\Throwable $e) {
+                return back()->withInput()->with('error', 'Upload gambar gagal: ' . $e->getMessage());
             }
-            $path = $request->file('image')->store('trainings', 'public');
-            $data['image'] = 'storage/' . $path;
+        } elseif ($request->boolean('remove_image')) {
+            TrainingImageStorage::delete($training->image);
+            $data['image'] = null;
         }
 
         $training->update($data);
@@ -100,10 +110,7 @@ class TrainingController extends Controller
 
     public function destroy(Training $training)
     {
-        if ($training->image && str_starts_with($training->image, 'storage/')) {
-            Storage::disk('public')->delete(Str::after($training->image, 'storage/'));
-        }
-
+        TrainingImageStorage::delete($training->image);
         $training->delete();
 
         return redirect()
@@ -141,6 +148,7 @@ class TrainingController extends Controller
                 'registration_deadline.before_or_equal' => 'Batas pendaftaran tidak boleh melewati tanggal mulai.',
                 'status.required'                       => 'Status pelatihan wajib dipilih.',
                 'image.image'                           => 'File harus berupa gambar.',
+                'image.mimes'                           => 'Format gambar yang didukung: jpg, jpeg, png, webp.',
                 'image.max'                             => 'Ukuran gambar maksimal 2 MB.',
             ]
         );

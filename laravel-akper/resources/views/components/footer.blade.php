@@ -7,7 +7,7 @@
                         <span class="material-symbols-outlined" aria-hidden="true">local_hospital</span>
                     </span>
                     <div class="leading-tight">
-                        <div class="font-heading font-bold text-sm text-white">[Nama Resmi Akademi Keperawatan]</div>
+                        <div class="font-heading font-bold text-sm text-white">Akademi Keperawatan Andalas</div>
                         <div class="text-[11px] text-white/70">Modul Jadwal Pelatihan &amp; Sertifikasi</div>
                     </div>
                 </div>
@@ -32,7 +32,7 @@
             </div>
         </div>
         <div class="mt-10 pt-6 border-t border-white/15 flex flex-col md:flex-row md:items-center md:justify-between gap-2 text-xs text-white/70">
-            <span>&copy; {{ date('Y') }} [Nama Resmi Akademi Keperawatan].</span>
+            <span>&copy; {{ date('Y') }} Akademi Keperawatan Andalas.</span>
             <span>Proyek UAS Praktik IMK — Sultan Auliya Rahman (C030325050)</span>
         </div>
     </div>

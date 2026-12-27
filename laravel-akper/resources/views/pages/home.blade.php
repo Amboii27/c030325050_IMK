@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Beranda — Portal Akademi Keperawatan')
+@section('title', 'Beranda — Portal Akademi Keperawatan Andalas')
 
 @section('content')
     {{-- HERO --}}
@@ -15,7 +15,7 @@
                     Mencetak Tenaga Perawat Profesional, Kompeten, dan Beretika Klinis
                 </h1>
                 <p class="mt-4 text-base text-white/85 leading-relaxed max-w-xl">
-                    Portal resmi <strong class="text-white">[Nama Resmi Akademi Keperawatan]</strong>. Temukan jadwal pelatihan klinis, workshop, seminar, sertifikasi, instruktur, serta informasi pendaftaran secara terstruktur langsung dari database.
+                    Portal resmi <strong class="text-white">Akademi Keperawatan Andalas</strong>. Temukan jadwal pelatihan klinis, workshop, seminar, sertifikasi, instruktur, serta informasi pendaftaran secara terstruktur langsung dari database.
                 </p>
                 <div class="mt-6 flex flex-wrap gap-3">
                     <a href="{{ route('trainings.index') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-teal text-white font-bold text-sm sm:text-base hover:bg-teal-dark transition">
@@ -95,11 +95,11 @@
                 <span class="text-xs font-bold uppercase tracking-wider text-teal">Sambutan Pimpinan</span>
                 <h2 class="mt-2 font-heading text-2xl sm:text-3xl font-bold text-navy">Komitmen Mutu Pendidikan &amp; Kompetensi Keperawatan</h2>
                 <p class="mt-4 text-slate-600 leading-relaxed">
-                    “Portal digital <strong class="text-navy">[Nama Resmi Akademi Keperawatan]</strong> hadir untuk memudahkan civitas akademika dan tenaga keperawatan dalam mengakses informasi jadwal pelatihan, sertifikasi, instruktur, serta status pendaftaran secara transparan.”
+                    “Portal digital <strong class="text-navy">Akademi Keperawatan Andalas</strong> hadir untuk memudahkan civitas akademika dan tenaga keperawatan dalam mengakses informasi jadwal pelatihan, sertifikasi, instruktur, serta status pendaftaran secara transparan.”
                 </p>
                 <div class="mt-5 pt-4 border-t border-slate-200">
                     <div class="font-heading font-bold text-navy">[Nama Direktur Akademi Placeholder]</div>
-                    <div class="text-sm text-slate-500">Direktur — [Nama Resmi Akademi Keperawatan]</div>
+                    <div class="text-sm text-slate-500">Direktur — Akademi Keperawatan Andalas</div>
                 </div>
             </div>
         </div>
