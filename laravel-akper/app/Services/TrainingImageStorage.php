@@ -27,12 +27,7 @@ class TrainingImageStorage
 
     private static function authHeaders(string $key): array
     {
-        $headers = [
-            'apikey' => $key,
-        ];
-
-        // Legacy Supabase service_role key berbentuk JWT (diawali eyJ) membutuhkan Authorization Bearer.
-        // Secret key baru (diawali sb_secret_) BUKAN JWT dan cukup menggunakan header apikey.
+        $headers = ['apikey' => $key];
         if (str_starts_with($key, 'eyJ')) {
             $headers['Authorization'] = 'Bearer ' . $key;
         }
@@ -43,8 +38,36 @@ class TrainingImageStorage
     public static function upload(UploadedFile $file): string
     {
         $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
-        $filename = 'trainings/' . Str::uuid()->toString() . '.' . $ext;
         $mime = $file->getMimeType() ?: 'image/jpeg';
+        $bytes = file_get_contents($file->getRealPath());
+
+        return self::uploadBytes($bytes, $ext, $mime);
+    }
+
+    public static function uploadDataUrl(string $dataUrl): string
+    {
+        if (! preg_match('/^data:(image\/(jpeg|jpg|png|webp));base64,(.+)$/s', $dataUrl, $m)) {
+            throw new \InvalidArgumentException('Format data gambar tidak valid.');
+        }
+
+        $mime = $m[1] === 'image/jpg' ? 'image/jpeg' : $m[1];
+        $ext = $m[2] === 'jpeg' ? 'jpg' : $m[2];
+        $bytes = base64_decode($m[3], true);
+
+        if ($bytes === false || strlen($bytes) === 0) {
+            throw new \InvalidArgumentException('Gagal membaca data gambar.');
+        }
+
+        if (strlen($bytes) > 2 * 1024 * 1024) {
+            throw new \InvalidArgumentException('Ukuran gambar maksimal 2 MB.');
+        }
+
+        return self::uploadBytes($bytes, $ext, $mime);
+    }
+
+    public static function uploadBytes(string $bytes, string $ext, string $mime): string
+    {
+        $filename = 'trainings/' . Str::uuid()->toString() . '.' . $ext;
 
         if (self::usesSupabase()) {
             $cfg = self::config();
@@ -54,7 +77,7 @@ class TrainingImageStorage
             ]);
 
             $response = Http::withHeaders($headers)
-                ->withBody(file_get_contents($file->getRealPath()), $mime)
+                ->withBody($bytes, $mime)
                 ->post("{$cfg['url']}/storage/v1/object/{$cfg['bucket']}/{$filename}");
 
             if ($response->successful()) {
@@ -68,9 +91,9 @@ class TrainingImageStorage
             throw new \RuntimeException('SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY belum diatur di Environment Variables Vercel.');
         }
 
-        $path = $file->store('trainings', 'public');
+        Storage::disk('public')->put($filename, $bytes);
 
-        return 'storage/' . $path;
+        return 'storage/' . $filename;
     }
 
     public static function delete(?string $imagePath): void

@@ -2,19 +2,24 @@
     class="grid grid-cols-1 md:grid-cols-2 gap-4"
     x-data="{
         previewUrl: @js($training->image_url ?? ''),
+        dataUrl: '',
         fileName: '',
         handleFile(event) {
             const file = event.target.files[0];
-            if (!file) { this.fileName = ''; return; }
+            if (!file) { this.fileName = ''; this.dataUrl = ''; return; }
             if (file.size > 2 * 1024 * 1024) {
                 alert('Ukuran gambar maksimal 2 MB.');
                 event.target.value = '';
                 this.fileName = '';
+                this.dataUrl = '';
                 return;
             }
             this.fileName = file.name;
             const reader = new FileReader();
-            reader.onload = (e) => { this.previewUrl = e.target.result; };
+            reader.onload = (e) => {
+                this.previewUrl = e.target.result;
+                this.dataUrl = e.target.result;
+            };
             reader.readAsDataURL(file);
         }
     }"
@@ -72,8 +77,8 @@
         <textarea id="description" name="description" rows="4" required class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm">{{ old('description', $training->description) }}</textarea>
     </div>
 
-    {{-- Upload & Live Preview Gambar --}}
-    <div class="md:col-span-2 p-4 rounded-xl border border-slate-200 bg-surface-low space-y-3">
+    {{-- Upload & Live Preview Gambar (layout grid rapi, tidak keluar kotak) --}}
+    <div class="md:col-span-2 p-4 rounded-xl border border-slate-200 bg-surface-low space-y-3 overflow-hidden">
         <div class="flex flex-wrap items-center justify-between gap-2">
             <label for="image" class="block text-xs font-bold text-navy">Gambar Poster Pelatihan (JPG, PNG, WEBP — maks. 2 MB)</label>
             <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-navy-soft text-navy">
@@ -81,8 +86,8 @@
             </span>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-4 items-start">
-            <div class="w-full sm:w-52 aspect-[16/10] rounded-lg border border-slate-300 bg-white overflow-hidden flex items-center justify-center shrink-0">
+        <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-4 items-start">
+            <div class="w-full h-[125px] rounded-lg border border-slate-300 bg-white overflow-hidden flex items-center justify-center">
                 <template x-if="previewUrl">
                     <img :src="previewUrl" alt="Preview poster pelatihan" class="w-full h-full object-cover">
                 </template>
@@ -94,7 +99,7 @@
                 </template>
             </div>
 
-            <div class="flex-1 space-y-2 w-full">
+            <div class="space-y-2 min-w-0">
                 <input
                     id="image"
                     type="file"
@@ -103,8 +108,12 @@
                     @change="handleFile($event)"
                     class="block w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-navy file:text-white hover:file:bg-tertiary cursor-pointer"
                 >
-                <p x-show="fileName" x-cloak class="text-xs font-semibold text-teal">File dipilih: <span x-text="fileName"></span></p>
+                {{-- Cadangan base64 jika runtime serverless Vercel tidak meneruskan multipart $_FILES --}}
+                <input type="hidden" name="image_data_url" :value="dataUrl">
+
+                <p x-show="fileName" x-cloak class="text-xs font-semibold text-teal break-all">File dipilih: <span x-text="fileName"></span></p>
                 <p class="text-xs text-slate-500">Pilih gambar baru untuk mengganti poster lama. Gambar lama akan dibersihkan otomatis saat data diperbarui.</p>
+
                 @if ($training->exists)
                     <p class="text-[11px] font-mono text-slate-500 break-all">
                         Path tersimpan: <span class="text-navy font-semibold">{{ $training->image ?: '(kosong)' }}</span>

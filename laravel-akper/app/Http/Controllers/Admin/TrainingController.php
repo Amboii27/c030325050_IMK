@@ -48,12 +48,14 @@ class TrainingController extends Controller
         $data['slug'] = $this->uniqueSlug($data['title']);
         $data['is_featured'] = $request->boolean('is_featured');
 
-        if ($request->hasFile('image')) {
-            try {
+        try {
+            if ($request->hasFile('image')) {
                 $data['image'] = TrainingImageStorage::upload($request->file('image'));
-            } catch (\Throwable $e) {
-                return back()->withInput()->with('error', 'Upload gambar gagal: ' . $e->getMessage());
+            } elseif ($request->filled('image_data_url')) {
+                $data['image'] = TrainingImageStorage::uploadDataUrl($request->input('image_data_url'));
             }
+        } catch (\Throwable $e) {
+            return back()->withInput()->with('error', 'Upload gambar gagal: ' . $e->getMessage());
         }
 
         Training::create($data);
@@ -89,25 +91,24 @@ class TrainingController extends Controller
         }
         $data['is_featured'] = $request->boolean('is_featured');
 
-        if (isset($_FILES['image']) && $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE && $_FILES['image']['error'] !== UPLOAD_ERR_OK) {
-            return back()->withInput()->with('error', 'File gambar gagal diterima server (kode error PHP: ' . $_FILES['image']['error'] . '). Coba gunakan foto lebih kecil (< 2 MB).');
-        }
-
-        if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            if (! $file->isValid()) {
-                return back()->withInput()->with('error', 'File gambar tidak valid: ' . $file->getErrorMessage());
-            }
-            $oldImage = $training->image;
-            try {
+        $oldImage = $training->image;
+        try {
+            if ($request->hasFile('image')) {
+                $file = $request->file('image');
+                if (! $file->isValid()) {
+                    return back()->withInput()->with('error', 'File gambar tidak valid: ' . $file->getErrorMessage());
+                }
                 $data['image'] = TrainingImageStorage::upload($file);
                 TrainingImageStorage::delete($oldImage);
-            } catch (\Throwable $e) {
-                return back()->withInput()->with('error', 'Upload gambar gagal: ' . $e->getMessage());
+            } elseif ($request->filled('image_data_url')) {
+                $data['image'] = TrainingImageStorage::uploadDataUrl($request->input('image_data_url'));
+                TrainingImageStorage::delete($oldImage);
+            } elseif ($request->boolean('remove_image')) {
+                TrainingImageStorage::delete($oldImage);
+                $data['image'] = null;
             }
-        } elseif ($request->boolean('remove_image')) {
-            TrainingImageStorage::delete($training->image);
-            $data['image'] = null;
+        } catch (\Throwable $e) {
+            return back()->withInput()->with('error', 'Upload gambar gagal: ' . $e->getMessage());
         }
 
         $training->update($data);
