@@ -1,13 +1,37 @@
-﻿.env
+# Environment & Credentials
+.env
 .env.*
 !.env.example
+*.pem
+*.key
+mcp_config.json
 
+# Laravel Dependencies, Build & Cache
 /laravel-akper/vendor/
 /laravel-akper/node_modules/
+/laravel-akper/public/build/
+/laravel-akper/public/hot
 /laravel-akper/storage/logs/*
 /laravel-akper/bootstrap/cache/*.php
+/UAS/.env
 
+# Python / Virtual Environments
+.venv/
+venv/
+__pycache__/
+
+# Temporary & Backup Files
 ~$*.docx
 ~$*.xlsx
 ~$*.pptx
+*.tmp
 *.log
+*.bak
+*.backup
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
