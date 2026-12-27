@@ -25,6 +25,21 @@ class TrainingImageStorage
         return $cfg['url'] !== '' && $cfg['key'] !== '';
     }
 
+    private static function authHeaders(string $key): array
+    {
+        $headers = [
+            'apikey' => $key,
+        ];
+
+        // Legacy Supabase service_role key berbentuk JWT (diawali eyJ) membutuhkan Authorization Bearer.
+        // Secret key baru (diawali sb_secret_) BUKAN JWT dan cukup menggunakan header apikey.
+        if (str_starts_with($key, 'eyJ')) {
+            $headers['Authorization'] = 'Bearer ' . $key;
+        }
+
+        return $headers;
+    }
+
     public static function upload(UploadedFile $file): string
     {
         $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
@@ -33,14 +48,14 @@ class TrainingImageStorage
 
         if (self::usesSupabase()) {
             $cfg = self::config();
-
-            $response = Http::withHeaders([
-                'Authorization' => 'Bearer ' . $cfg['key'],
-                'apikey' => $cfg['key'],
+            $headers = array_merge(self::authHeaders($cfg['key']), [
                 'Content-Type' => $mime,
                 'x-upsert' => 'true',
-            ])->withBody(file_get_contents($file->getRealPath()), $mime)
-              ->post("{$cfg['url']}/storage/v1/object/{$cfg['bucket']}/{$filename}");
+            ]);
+
+            $response = Http::withHeaders($headers)
+                ->withBody(file_get_contents($file->getRealPath()), $mime)
+                ->post("{$cfg['url']}/storage/v1/object/{$cfg['bucket']}/{$filename}");
 
             if ($response->successful()) {
                 return "{$cfg['url']}/storage/v1/object/public/{$cfg['bucket']}/{$filename}";
@@ -49,12 +64,10 @@ class TrainingImageStorage
             throw new \RuntimeException('Gagal upload ke Supabase Storage (HTTP ' . $response->status() . '): ' . $response->body());
         }
 
-        // Di Vercel tanpa Supabase Storage, filesystem bersifat sementara (gambar pasti 404).
         if (env('VERCEL') || env('APP_ENV') === 'production') {
             throw new \RuntimeException('SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY belum diatur di Environment Variables Vercel.');
         }
 
-        // Fallback lokal (XAMPP)
         $path = $file->store('trainings', 'public');
 
         return 'storage/' . $path;
@@ -78,10 +91,8 @@ class TrainingImageStorage
             if (str_starts_with($imagePath, $prefix)) {
                 $objectPath = Str::after($imagePath, $prefix);
 
-                Http::withHeaders([
-                    'Authorization' => 'Bearer ' . $cfg['key'],
-                    'apikey' => $cfg['key'],
-                ])->delete("{$cfg['url']}/storage/v1/object/{$cfg['bucket']}/{$objectPath}");
+                Http::withHeaders(self::authHeaders($cfg['key']))
+                    ->delete("{$cfg['url']}/storage/v1/object/{$cfg['bucket']}/{$objectPath}");
             }
         }
     }

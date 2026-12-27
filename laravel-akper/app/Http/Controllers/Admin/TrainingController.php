@@ -83,6 +83,7 @@ class TrainingController extends Controller
     public function update(Request $request, Training $training)
     {
         $data = $this->validateTraining($request);
+        unset($data['image']); // Jangan pernah menimpa gambar lama dengan null tanpa file baru / checkbox hapus
         if ($data['title'] !== $training->title) {
             $data['slug'] = $this->uniqueSlug($data['title'], $training->id);
         }
