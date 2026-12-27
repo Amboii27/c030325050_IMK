@@ -16,18 +16,11 @@ class HomeController extends Controller
     {
         $featuredTrainings = Training::published()
             ->with(['schedules.instructor'])
-            ->where('is_featured', true)
-            ->orderBy('start_date')
-            ->limit(3)
+            ->orderByDesc('is_featured')
+            ->orderByDesc('updated_at')
+            ->orderByDesc('id')
+            ->limit(6)
             ->get();
-
-        if ($featuredTrainings->isEmpty()) {
-            $featuredTrainings = Training::published()
-                ->with(['schedules.instructor'])
-                ->orderBy('start_date')
-                ->limit(3)
-                ->get();
-        }
 
         $stats = [
             'trainings' => Training::published()->count(),
