@@ -111,6 +111,19 @@
                 {{-- Cadangan base64 jika runtime serverless Vercel tidak meneruskan multipart $_FILES --}}
                 <input type="hidden" name="image_data_url" :value="dataUrl">
 
+                <div>
+                    <label for="image_url" class="block text-[11px] font-bold text-slate-600 mb-1">Atau tempel URL gambar langsung (opsional):</label>
+                    <input
+                        id="image_url"
+                        type="url"
+                        name="image_url"
+                        value="{{ old('image_url') }}"
+                        @input="if ($event.target.value) { previewUrl = $event.target.value; dataUrl = ''; fileName = ''; }"
+                        placeholder="https://...supabase.co/storage/v1/object/public/..."
+                        class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs focus:outline-none focus:border-teal-accent"
+                    >
+                </div>
+
                 <p x-show="fileName" x-cloak class="text-xs font-semibold text-teal break-all">File dipilih: <span x-text="fileName"></span></p>
                 <p class="text-xs text-slate-500">Pilih gambar baru untuk mengganti poster lama. Gambar lama akan dibersihkan otomatis saat data diperbarui.</p>
 

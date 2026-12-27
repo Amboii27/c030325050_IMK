@@ -45,6 +45,7 @@ class TrainingController extends Controller
     public function store(Request $request)
     {
         $data = $this->validateTraining($request);
+        unset($data['image_url']);
         $data['slug'] = $this->uniqueSlug($data['title']);
         $data['is_featured'] = $request->boolean('is_featured');
 
@@ -53,9 +54,11 @@ class TrainingController extends Controller
                 $data['image'] = TrainingImageStorage::upload($request->file('image'));
             } elseif ($request->filled('image_data_url')) {
                 $data['image'] = TrainingImageStorage::uploadDataUrl($request->input('image_data_url'));
+            } elseif ($request->filled('image_url')) {
+                $data['image'] = $request->input('image_url');
             }
         } catch (\Throwable $e) {
-            return back()->withInput()->with('error', 'Upload gambar gagal: ' . $e->getMessage());
+            return back()->withInput($request->except(['image', 'image_data_url']))->with('error', 'Upload gambar gagal: ' . $e->getMessage());
         }
 
         Training::create($data);
@@ -85,7 +88,7 @@ class TrainingController extends Controller
     public function update(Request $request, Training $training)
     {
         $data = $this->validateTraining($request);
-        unset($data['image']); // Jangan pernah menimpa gambar lama dengan null tanpa file baru / checkbox hapus
+        unset($data['image'], $data['image_url']); // Jangan pernah menimpa gambar lama dengan null tanpa file baru / URL / checkbox hapus
         if ($data['title'] !== $training->title) {
             $data['slug'] = $this->uniqueSlug($data['title'], $training->id);
         }
@@ -96,19 +99,21 @@ class TrainingController extends Controller
             if ($request->hasFile('image')) {
                 $file = $request->file('image');
                 if (! $file->isValid()) {
-                    return back()->withInput()->with('error', 'File gambar tidak valid: ' . $file->getErrorMessage());
+                    return back()->withInput($request->except(['image', 'image_data_url']))->with('error', 'File gambar tidak valid: ' . $file->getErrorMessage());
                 }
                 $data['image'] = TrainingImageStorage::upload($file);
                 TrainingImageStorage::delete($oldImage);
             } elseif ($request->filled('image_data_url')) {
                 $data['image'] = TrainingImageStorage::uploadDataUrl($request->input('image_data_url'));
                 TrainingImageStorage::delete($oldImage);
+            } elseif ($request->filled('image_url')) {
+                $data['image'] = $request->input('image_url');
             } elseif ($request->boolean('remove_image')) {
                 TrainingImageStorage::delete($oldImage);
                 $data['image'] = null;
             }
         } catch (\Throwable $e) {
-            return back()->withInput()->with('error', 'Upload gambar gagal: ' . $e->getMessage());
+            return back()->withInput($request->except(['image', 'image_data_url']))->with('error', 'Upload gambar gagal: ' . $e->getMessage());
         }
 
         $training->update($data);
@@ -145,6 +150,7 @@ class TrainingController extends Controller
                 'status'                => ['required', 'string', Rule::in(array_keys(Training::STATUSES))],
                 'is_featured'           => ['nullable', 'boolean'],
                 'image'                 => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+                'image_url'             => ['nullable', 'url', 'max:500'],
             ],
             [
                 'title.required'                        => 'Judul pelatihan wajib diisi.',
