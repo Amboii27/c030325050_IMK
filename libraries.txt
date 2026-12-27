@@ -1,0 +1,33 @@
+﻿PROJECT: Portal Akademi Keperawatan
+
+1. BACKEND
+- PHP: ^8.3
+- Laravel Framework: ^13.0
+- Laravel Tinker: ^3.0
+
+2. FRONTEND
+- Blade: Laravel Blade
+- Tailwind CSS: ^4.0.0
+- Alpine.js: ^3.17.6
+- Vite: ^7.0.7
+- Laravel Vite Plugin: ^2.0.0
+- Axios: ^1.11.0
+
+3. DEVELOPMENT TOOLS
+- Concurrently: ^9.0.1
+- Faker PHP: ^1.23
+- Laravel Pail: ^1.2.5
+- Laravel Pint: ^1.27
+- Mockery: ^1.6
+- Nunomaduro Collision: ^8.6
+- PHPUnit: ^12.5.12
+
+4. DATABASE
+- MySQL: Local Database
+- PostgreSQL: Supabase
+
+5. DEPLOYMENT
+- Vercel
+
+NOTE:
+Versions above follow the dependency constraints declared in composer.json and package.json.
