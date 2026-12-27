@@ -89,10 +89,18 @@ class TrainingController extends Controller
         }
         $data['is_featured'] = $request->boolean('is_featured');
 
+        if (isset($_FILES['image']) && $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE && $_FILES['image']['error'] !== UPLOAD_ERR_OK) {
+            return back()->withInput()->with('error', 'File gambar gagal diterima server (kode error PHP: ' . $_FILES['image']['error'] . '). Coba gunakan foto lebih kecil (< 2 MB).');
+        }
+
         if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            if (! $file->isValid()) {
+                return back()->withInput()->with('error', 'File gambar tidak valid: ' . $file->getErrorMessage());
+            }
             $oldImage = $training->image;
             try {
-                $data['image'] = TrainingImageStorage::upload($request->file('image'));
+                $data['image'] = TrainingImageStorage::upload($file);
                 TrainingImageStorage::delete($oldImage);
             } catch (\Throwable $e) {
                 return back()->withInput()->with('error', 'Upload gambar gagal: ' . $e->getMessage());

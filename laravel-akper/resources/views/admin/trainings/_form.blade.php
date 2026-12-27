@@ -105,6 +105,11 @@
                 >
                 <p x-show="fileName" x-cloak class="text-xs font-semibold text-teal">File dipilih: <span x-text="fileName"></span></p>
                 <p class="text-xs text-slate-500">Pilih gambar baru untuk mengganti poster lama. Gambar lama akan dibersihkan otomatis saat data diperbarui.</p>
+                @if ($training->exists)
+                    <p class="text-[11px] font-mono text-slate-500 break-all">
+                        Path tersimpan: <span class="text-navy font-semibold">{{ $training->image ?: '(kosong)' }}</span>
+                    </p>
+                @endif
 
                 @if ($training->exists && $training->image)
                     <label class="inline-flex items-center gap-2 text-xs font-semibold text-rose-700 cursor-pointer pt-1">
