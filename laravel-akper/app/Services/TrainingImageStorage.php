@@ -9,37 +9,52 @@ use Illuminate\Support\Str;
 
 class TrainingImageStorage
 {
+    public static function config(): array
+    {
+        return [
+            'url' => rtrim((string) (config('services.supabase.url') ?: env('SUPABASE_URL', '')), '/'),
+            'key' => (string) (config('services.supabase.key') ?: env('SUPABASE_SERVICE_ROLE_KEY', env('SUPABASE_KEY', ''))),
+            'bucket' => (string) (config('services.supabase.bucket') ?: env('SUPABASE_STORAGE_BUCKET', 'training-images')),
+        ];
+    }
+
     public static function usesSupabase(): bool
     {
-        return filled(env('SUPABASE_URL')) && filled(env('SUPABASE_SERVICE_ROLE_KEY', env('SUPABASE_KEY')));
+        $cfg = self::config();
+
+        return $cfg['url'] !== '' && $cfg['key'] !== '';
     }
 
     public static function upload(UploadedFile $file): string
     {
         $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
         $filename = 'trainings/' . Str::uuid()->toString() . '.' . $ext;
+        $mime = $file->getMimeType() ?: 'image/jpeg';
 
         if (self::usesSupabase()) {
-            $baseUrl = rtrim((string) env('SUPABASE_URL'), '/');
-            $key = (string) env('SUPABASE_SERVICE_ROLE_KEY', env('SUPABASE_KEY'));
-            $bucket = (string) env('SUPABASE_STORAGE_BUCKET', 'training-images');
+            $cfg = self::config();
 
             $response = Http::withHeaders([
-                'Authorization' => 'Bearer ' . $key,
-                'apikey' => $key,
-                'Content-Type' => $file->getMimeType() ?: 'image/jpeg',
+                'Authorization' => 'Bearer ' . $cfg['key'],
+                'apikey' => $cfg['key'],
+                'Content-Type' => $mime,
                 'x-upsert' => 'true',
-            ])->withBody(file_get_contents($file->getRealPath()), $file->getMimeType() ?: 'image/jpeg')
-              ->post("{$baseUrl}/storage/v1/object/{$bucket}/{$filename}");
+            ])->withBody(file_get_contents($file->getRealPath()), $mime)
+              ->post("{$cfg['url']}/storage/v1/object/{$cfg['bucket']}/{$filename}");
 
             if ($response->successful()) {
-                return "{$baseUrl}/storage/v1/object/public/{$bucket}/{$filename}";
+                return "{$cfg['url']}/storage/v1/object/public/{$cfg['bucket']}/{$filename}";
             }
 
-            throw new \RuntimeException('Gagal mengunggah gambar ke Supabase Storage (HTTP ' . $response->status() . ').');
+            throw new \RuntimeException('Gagal upload ke Supabase Storage (HTTP ' . $response->status() . '): ' . $response->body());
         }
 
-        // Fallback lokal (XAMPP): simpan pada disk public (memerlukan php artisan storage:link)
+        // Di Vercel tanpa Supabase Storage, filesystem bersifat sementara (gambar pasti 404).
+        if (env('VERCEL') || env('APP_ENV') === 'production') {
+            throw new \RuntimeException('SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY belum diatur di Environment Variables Vercel.');
+        }
+
+        // Fallback lokal (XAMPP)
         $path = $file->store('trainings', 'public');
 
         return 'storage/' . $path;
@@ -51,26 +66,22 @@ class TrainingImageStorage
             return;
         }
 
-        // Hapus file lokal hanya jika berada di storage/
         if (str_starts_with($imagePath, 'storage/')) {
             Storage::disk('public')->delete(Str::after($imagePath, 'storage/'));
             return;
         }
 
-        // Hapus objek Supabase jika URL berasal dari Supabase Storage yang dikonfigurasi
         if (self::usesSupabase() && str_starts_with($imagePath, 'http')) {
-            $baseUrl = rtrim((string) env('SUPABASE_URL'), '/');
-            $bucket = (string) env('SUPABASE_STORAGE_BUCKET', 'training-images');
-            $prefix = "{$baseUrl}/storage/v1/object/public/{$bucket}/";
+            $cfg = self::config();
+            $prefix = "{$cfg['url']}/storage/v1/object/public/{$cfg['bucket']}/";
 
             if (str_starts_with($imagePath, $prefix)) {
                 $objectPath = Str::after($imagePath, $prefix);
-                $key = (string) env('SUPABASE_SERVICE_ROLE_KEY', env('SUPABASE_KEY'));
 
                 Http::withHeaders([
-                    'Authorization' => 'Bearer ' . $key,
-                    'apikey' => $key,
-                ])->delete("{$baseUrl}/storage/v1/object/{$bucket}/{$objectPath}");
+                    'Authorization' => 'Bearer ' . $cfg['key'],
+                    'apikey' => $cfg['key'],
+                ])->delete("{$cfg['url']}/storage/v1/object/{$cfg['bucket']}/{$objectPath}");
             }
         }
     }

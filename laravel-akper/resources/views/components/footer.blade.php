@@ -11,7 +11,7 @@
                         <div class="text-[11px] text-white/70">Modul Jadwal Pelatihan &amp; Sertifikasi</div>
                     </div>
                 </div>
-                <p class="text-sm text-white/75 leading-relaxed">Portal informasi akademik dan jadwal pelatihan keperawatan. Seluruh data pelatihan bersumber langsung dari database MySQL.</p>
+                <p class="text-sm text-white/75 leading-relaxed">Portal informasi akademik dan jadwal pelatihan keperawatan. Portal resmi informasi akademik, jadwal pelatihan klinis, dan sertifikasi kompetensi keperawatan.</p>
             </div>
             <div>
                 <h3 class="font-heading font-bold text-sm text-white mb-4">Navigasi Portal</h3>
@@ -25,9 +25,9 @@
             <div>
                 <h3 class="font-heading font-bold text-sm text-white mb-4">Kontak Kampus</h3>
                 <ul class="space-y-2.5 text-sm text-white/80">
-                    <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[#6BD8CB] text-[18px] mt-0.5">location_on</span><span>[Alamat Lengkap Kampus Placeholder]</span></li>
-                    <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[#6BD8CB] text-[18px] mt-0.5">call</span><span>[Nomor Telepon Resmi Placeholder]</span></li>
-                    <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[#6BD8CB] text-[18px] mt-0.5">mail</span><span>[email-resmi@placeholder.ac.id]</span></li>
+                    <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[#6BD8CB] text-[18px] mt-0.5">location_on</span><span>Jl. Andalas Sehat No. 11, Kel. Padang Baru, Kota Padang</span></li>
+                    <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[#6BD8CB] text-[18px] mt-0.5">call</span><span>(0751) 555-0194</span></li>
+                    <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[#6BD8CB] text-[18px] mt-0.5">mail</span><span>info@akper-andalas.example.id</span></li>
                 </ul>
             </div>
         </div>

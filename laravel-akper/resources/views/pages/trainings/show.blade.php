@@ -25,7 +25,7 @@
             <div class="lg:col-span-8 space-y-6">
                 <div class="rounded-xl overflow-hidden border border-slate-200 aspect-[16/9] bg-slate-100">
                     @if ($training->image_url)
-                        <img src="{{ $training->image_url }}" alt="{{ $training->title }}" class="w-full h-full object-cover">
+                        <img src="{{ $training->image_url }}" alt="{{ $training->title }}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"><div class="hidden w-full h-full flex-col items-center justify-center text-slate-400"><span class="material-symbols-outlined text-[48px]" aria-hidden="true">medical_services</span><span class="text-sm mt-1">Poster pelatihan belum tersedia</span></div>
                     @else
                         <div class="w-full h-full flex flex-col items-center justify-center text-slate-400">
                             <span class="material-symbols-outlined text-[48px]" aria-hidden="true">medical_services</span>

@@ -63,7 +63,7 @@
                         Modul Utama
                     </span>
                     <h2 class="mt-1 font-heading text-2xl sm:text-3xl font-bold text-navy">Jadwal Pelatihan &amp; Sertifikasi Terdekat</h2>
-                    <p class="mt-2 text-sm sm:text-base text-slate-600">Data diambil langsung dari tabel <code>trainings</code> pada database MySQL.</p>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600">Daftar program pelatihan, workshop, dan sertifikasi kompetensi terbaru yang sedang maupun segera dibuka.</p>
                 </div>
                 <a href="{{ route('trainings.index') }}" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-navy text-sm font-bold hover:bg-slate-50 self-start md:self-auto">
                     Semua Pelatihan
@@ -88,7 +88,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div class="lg:col-span-5">
                 <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm aspect-[4/5] max-h-[420px] w-full bg-slate-100">
-                    <img src="{{ asset('images/director-portrait.jpg') }}" alt="Foto pimpinan placeholder" class="w-full h-full object-cover object-top" loading="lazy">
+                    <img src="{{ asset('images/director-portrait.jpg') }}" alt="Direktur Akademi Keperawatan Andalas" class="w-full h-full object-cover object-top" loading="lazy">
                 </div>
             </div>
             <div class="lg:col-span-7">
@@ -98,7 +98,7 @@
                     “Portal digital <strong class="text-navy">Akademi Keperawatan Andalas</strong> hadir untuk memudahkan civitas akademika dan tenaga keperawatan dalam mengakses informasi jadwal pelatihan, sertifikasi, instruktur, serta status pendaftaran secara transparan.”
                 </p>
                 <div class="mt-5 pt-4 border-t border-slate-200">
-                    <div class="font-heading font-bold text-navy">[Nama Direktur Akademi Placeholder]</div>
+                    <div class="font-heading font-bold text-navy">Ns. Budi Santoso, S.Kep., M.Kep.</div>
                     <div class="text-sm text-slate-500">Direktur — Akademi Keperawatan Andalas</div>
                 </div>
             </div>
@@ -113,7 +113,7 @@
                 <div class="bg-navy text-white rounded-xl p-6 shadow-sm">
                     <span class="inline-flex px-2.5 py-1 rounded-md bg-teal-soft text-teal-dark text-xs font-bold mb-4">Visi</span>
                     <h3 class="font-heading text-xl font-bold text-white mb-2">Unggul dalam Pendidikan Vokasi &amp; Kompetensi Keperawatan</h3>
-                    <p class="text-white/85 text-sm leading-relaxed">“[Rumusan visi resmi Akademi Keperawatan — placeholder.]”</p>
+                    <p class="text-white/85 text-sm leading-relaxed">“Menjadi institusi pendidikan vokasi keperawatan yang unggul, berkarakter etis, dan berdaya saing dalam pengembangan kompetensi klinis.”</p>
                 </div>
                 <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
                     <span class="inline-flex px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-bold mb-3">Misi</span>

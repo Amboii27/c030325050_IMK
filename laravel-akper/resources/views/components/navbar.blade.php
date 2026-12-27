@@ -13,7 +13,7 @@
                 <span class="material-symbols-outlined" aria-hidden="true">local_hospital</span>
             </span>
             <span class="flex flex-col leading-tight min-w-0">
-                <span class="font-heading font-bold text-sm text-navy truncate max-w-[200px]">Akademi Keperawatan Andalas</span>
+                <span class="font-heading font-bold text-sm text-navy truncate max-w-[280px]">Akademi Keperawatan Andalas</span>
                 <span class="text-[11px] text-slate-500 whitespace-nowrap">Portal Pelatihan &amp; Sertifikasi</span>
             </span>
         </a>
