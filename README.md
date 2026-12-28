@@ -80,7 +80,7 @@ c030325050_IMK/
 
 ---
 
-## Cara Menjalankan Aplikasi Secara Lokal
+## Cara Menjalankan Website Secara Lokal
 
 1. Masuk ke folder aplikasi Laravel:
    ```powershell
