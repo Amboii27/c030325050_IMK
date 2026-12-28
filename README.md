@@ -15,6 +15,7 @@ Aplikasi web **Sistem Informasi Akademi Keperawatan Andalas** dengan modul khusu
 - **Repository GitHub:** https://github.com/Amboii27/c030325050_IMK
 - **Website Online (Vercel):** https://c030325050-imk-uas.vercel.app
 - **Link youtube:** https://youtu.be/8JdFVetQNXU?si=lWSMzmGlq_6cjy60
+- **Link supabase:** https://upiikgwwhqhsnbdlxqmw.supabase.co
 
 ---
 
